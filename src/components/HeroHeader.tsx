@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import HeroVideoBackground from './HeroVideoBackground';
 import MapLink from './MapLink';
-import gallery from '../../public/gallery.json';
 
 // This is now a server component. It previously ran on the client, fetched
 // /gallery.json after hydration, picked a random photo, then faded in a raw
@@ -14,12 +13,14 @@ import gallery from '../../public/gallery.json';
 //
 // Kept deliberately short so the tabs are close to the top on a phone: title,
 // one line, the two things people come for (listen along, pick a song) and a
-// small row of radio/address details, where the address opens directions. The backdrop is always a night
-// photo, so the header uses light-on-dark text in both themes.
+// small row of radio/address details, where the address opens directions.
+// The backdrop is always a night photo, so the header uses light-on-dark text
+// in both themes.
 
-interface GalleryImage { src: string; alt?: string; }
-
-const heroImage: GalleryImage | undefined = (gallery as GalleryImage[])[0];
+// A still from this year's show video, taken at the exact moment the
+// background loop starts (Last Christmas, 7:46 in HeroVideoBackground), so the
+// photo fades straight into the moving video. Swap both each season.
+const HERO_IMAGE = '/photos/hero/2026-last-christmas.webp';
 
 const BUTTON = 'focus-ring w-full max-w-xs sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition';
 const META = 'inline-flex items-center gap-1.5';
@@ -66,18 +67,16 @@ export default function HeroHeader() {
   return (
     <header className="relative overflow-hidden rounded-3xl ring-1 ring-white/10 bg-neutral-950">
       <div className="absolute inset-0">
-        {heroImage && (
-          <Image
-            src={heroImage.src}
-            alt=""
-            aria-hidden="true"
-            fill
-            priority
-            quality={70}
-            sizes="100vw"
-            className="object-cover scale-105"
-          />
-        )}
+        <Image
+          src={HERO_IMAGE}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          quality={70}
+          sizes="100vw"
+          className="object-cover"
+        />
         <HeroVideoBackground />
         {/* Darken evenly, then a little more at the bottom where the buttons sit. */}
         <div className="absolute inset-0 bg-black/45" />
