@@ -50,16 +50,20 @@ const PANELS: Record<string, () => ReactNode> = {
   songs: () => <Playlist />,
   photos: () => (
     <div className="space-y-14">
+      {/* The full show videos lead: most people opening this tab want to
+          watch the show, and they used to sit below the whole behind-the-
+          scenes feed. */}
+      <section>
+        <PanelHeading eyebrow="Watch the show" title="Full show videos" />
+        <VideoGallery />
+      </section>
       <section>
         <PanelHeading eyebrow="Behind the scenes" title="Getting ready for the season" />
         <PostsFeed />
       </section>
       <section>
-        <PanelHeading eyebrow="From past shows" title="Photos & videos" />
-        <div className="space-y-8">
-          <PhotoCarousel />
-          <VideoGallery />
-        </div>
+        <PanelHeading eyebrow="From past shows" title="Photos" />
+        <PhotoCarousel />
       </section>
     </div>
   ),

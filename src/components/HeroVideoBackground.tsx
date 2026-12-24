@@ -6,15 +6,17 @@ import { useEffect, useState } from 'react';
 // fast cuts read as jarring on a short muted loop.
 //
 // Known limitation: YouTube's loop param always restarts from 0:00, not from
-// `start` — so every ~20s this will briefly flash back to the intro before
+// `start` — so at the end of each loop this will briefly flash back to the intro before
 // jumping to LOOP_START_SECONDS again, rather than looping seamlessly within
 // the window. Fine for now; if that flash gets annoying, the real fix is
 // swapping this URL-param embed for the YouTube IFrame Player API, which can
 // seek precisely on the 'ended' event instead of relying on `loop`. Say the
 // word and I'll do that.
-const VIDEO_ID = '6GcqgGBDs8w'; // "2025 Show"
-const LOOP_START_SECONDS = 45; // skip the slower intro, cut straight to the good part
-const LOOP_DURATION_SECONDS = 20;
+const VIDEO_ID = '03_ywCEaZ4A'; // "Jackson Lights 2026 – Full Show"
+// Skip the countdown and Jackie's intro: play Wham! – Last Christmas, which
+// runs 7:46–9:04 in the video's chapters.
+const LOOP_START_SECONDS = 466;
+const LOOP_DURATION_SECONDS = 78;
 const LOOP_END_SECONDS = LOOP_START_SECONDS + LOOP_DURATION_SECONDS;
 
 /**
