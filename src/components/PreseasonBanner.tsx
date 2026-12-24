@@ -62,12 +62,12 @@ function SeasonCopy({ phase }: { phase: 'upcoming' | 'live' }) {
   return (
     <div className="space-y-2.5">
       <p className={EYEBROW}>
-        {live ? 'Storm damage · Show update' : <>Opening night · <time dateTime="2026-11-27"><span className="sm:hidden">Fri, Nov 27</span><span className="hidden sm:inline">Friday, November 27</span></time></>}
+        {live ? 'Christmas Eve spirit · Show update' : <>Opening night · <time dateTime="2026-11-27"><span className="sm:hidden">Fri, Nov 27</span><span className="hidden sm:inline">Friday, November 27</span></time></>}
       </p>
-      <h2 className={HEADING}>{live ? 'The show is temporarily off' : 'Thanks for celebrating with us! 🎄✨'}</h2>
+      <h2 className={HEADING}>{live ? 'The show is on' : 'Thanks for celebrating with us! 🎄✨'}</h2>
       <p className={BODY}>
         {live
-          ? <>A big storm damaged the lights today. We won&apos;t be on until we can make repairs. We&apos;ll share an update as soon as the show can safely reopen.</>
+          ? <>We&apos;re open for Christmas Eve spirit, with some storm damage. Thanks for your patience while we make repairs.</>
           : <>The nightly shows start the day after Thanksgiving. Bring your family, friends, and neighbors. Free for everyone!</>}
       </p>
     </div>
