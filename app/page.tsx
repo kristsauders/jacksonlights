@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import ShowStatus from '../src/components/ShowStatus';
 import TabbedSections from '../src/components/TabbedSections';
 import HeroHeader from '../src/components/HeroHeader';
-import PreseasonBanner from '../src/components/PreseasonBanner';
 
 function LoadingSkeleton() {
   return (
@@ -21,8 +20,6 @@ export default function HomePage() {
     <main className="relative overflow-x-clip">
       <div className="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-3 sm:pt-6 pb-6 sm:pb-8 space-y-4 sm:space-y-6">
         <HeroHeader />
-
-        <PreseasonBanner />
 
         <ShowStatus />
 
